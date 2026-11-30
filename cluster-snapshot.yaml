@@ -1,0 +1,878 @@
+apiVersion: v1
+items:
+- apiVersion: apps/v1
+  kind: Deployment
+  metadata:
+    annotations:
+      deployment.kubernetes.io/revision: "12"
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"apps/v1","kind":"Deployment","metadata":{"annotations":{"deployment.kubernetes.io/revision":"6"},"creationTimestamp":"2025-08-22T13:09:47Z","generation":6,"labels":{"app":"django","component":"backend","release":"stable"},"name":"bi-backend","namespace":"ip-dashboard","resourceVersion":"4833747594","uid":"015a1531-0e36-4dec-a4d8-e6b7b1e17c9d"},"spec":{"progressDeadlineSeconds":600,"replicas":1,"revisionHistoryLimit":10,"selector":{"matchLabels":{"app":"django","component":"backend","release":"stable"}},"strategy":{"rollingUpdate":{"maxSurge":2,"maxUnavailable":0},"type":"RollingUpdate"},"template":{"metadata":{"annotations":{"kubectl.kubernetes.io/restartedAt":"2026-02-20T12:36:02+01:00"},"creationTimestamp":null,"labels":{"app":"django","component":"backend","release":"stable"}},"spec":{"affinity":{"podAntiAffinity":{"requiredDuringSchedulingIgnoredDuringExecution":[{"labelSelector":{"matchLabels":{"app":"django","component":"backend","release":"stable"}},"topologyKey":"kubernetes.io/hostname"}]}},"containers":[{"image":"registry.git.nrw/uni-ms/sitcom/intelligent-pendeln/ip-deployment/osem-data-fetcher:latest","imagePullPolicy":"Always","name":"bi-backend","ports":[{"containerPort":8000,"name":"http","protocol":"TCP"}],"resources":{"limits":{"cpu":"1800m","ephemeral-storage":"5Gi","memory":"15Gi"},"requests":{"cpu":"10m","ephemeral-storage":"1Gi","memory":"128Mi"}},"securityContext":{"allowPrivilegeEscalation":false,"readOnlyRootFilesystem":false},"terminationMessagePath":"/dev/termination-log","terminationMessagePolicy":"File","volumeMounts":[{"mountPath":"/app/tracks","name":"tracks"}]}],"dnsPolicy":"ClusterFirst","imagePullSecrets":[{"name":"ip-regcred-new"},{"name":"ip-regcred-new"}],"restartPolicy":"Always","schedulerName":"default-scheduler","securityContext":{},"terminationGracePeriodSeconds":30,"volumes":[{"name":"tracks","persistentVolumeClaim":{"claimName":"bi-storage"}}]}}},"status":{"conditions":[{"lastTransitionTime":"2026-01-15T07:51:59Z","lastUpdateTime":"2026-01-15T07:51:59Z","message":"Deployment does not have minimum availability.","reason":"MinimumReplicasUnavailable","status":"False","type":"Available"},{"lastTransitionTime":"2026-02-20T11:50:06Z","lastUpdateTime":"2026-02-20T11:50:06Z","message":"ReplicaSet \"bi-backend-7d9949474f\" has timed out progressing.","reason":"ProgressDeadlineExceeded","status":"False","type":"Progressing"}],"observedGeneration":6,"replicas":2,"unavailableReplicas":2,"updatedReplicas":1}}
+    creationTimestamp: "2025-08-22T13:09:47Z"
+    generation: 14
+    labels:
+      app: django
+      component: backend
+      release: stable
+    name: bi-backend
+    namespace: ip-dashboard
+    resourceVersion: "5711012778"
+    uid: 015a1531-0e36-4dec-a4d8-e6b7b1e17c9d
+  spec:
+    progressDeadlineSeconds: 600
+    replicas: 1
+    revisionHistoryLimit: 10
+    selector:
+      matchLabels:
+        app: django
+        component: backend
+        release: stable
+    strategy:
+      rollingUpdate:
+        maxSurge: 2
+        maxUnavailable: 0
+      type: RollingUpdate
+    template:
+      metadata:
+        annotations:
+          kubectl.kubernetes.io/restartedAt: "2026-06-24T17:31:10+02:00"
+        labels:
+          app: django
+          component: backend
+          release: stable
+      spec:
+        affinity:
+          podAntiAffinity:
+            requiredDuringSchedulingIgnoredDuringExecution:
+            - labelSelector:
+                matchLabels:
+                  app: django
+                  component: backend
+                  release: stable
+              topologyKey: kubernetes.io/hostname
+        containers:
+        - image: registry.git.nrw/uni-ms/sitcom/intelligent-pendeln/ip-deployment/osem-data-fetcher:latest
+          imagePullPolicy: Always
+          name: bi-backend
+          ports:
+          - containerPort: 8000
+            name: http
+            protocol: TCP
+          resources:
+            limits:
+              cpu: 1800m
+              ephemeral-storage: 5Gi
+              memory: 15Gi
+            requests:
+              cpu: 10m
+              ephemeral-storage: 1Gi
+              memory: 128Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: false
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+          volumeMounts:
+          - mountPath: /app/tracks
+            name: tracks
+        dnsPolicy: ClusterFirst
+        imagePullSecrets:
+        - name: gitlab-registry-secret
+        - name: ip-regcred-new
+        restartPolicy: Always
+        schedulerName: default-scheduler
+        securityContext: {}
+        terminationGracePeriodSeconds: 30
+        volumes:
+        - name: tracks
+          persistentVolumeClaim:
+            claimName: bi-storage
+  status:
+    availableReplicas: 1
+    conditions:
+    - lastTransitionTime: "2026-07-06T07:16:07Z"
+      lastUpdateTime: "2026-07-06T07:17:43Z"
+      message: ReplicaSet "bi-backend-545d4b897c" has successfully progressed.
+      reason: NewReplicaSetAvailable
+      status: "True"
+      type: Progressing
+    - lastTransitionTime: "2026-09-15T11:13:45Z"
+      lastUpdateTime: "2026-09-15T11:13:45Z"
+      message: Deployment has minimum availability.
+      reason: MinimumReplicasAvailable
+      status: "True"
+      type: Available
+    observedGeneration: 14
+    readyReplicas: 1
+    replicas: 1
+    terminatingReplicas: 0
+    updatedReplicas: 1
+- apiVersion: apps/v1
+  kind: Deployment
+  metadata:
+    annotations:
+      deployment.kubernetes.io/revision: "10"
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"apps/v1","kind":"Deployment","metadata":{"annotations":{"deployment.kubernetes.io/revision":"5"},"creationTimestamp":"2025-10-10T09:34:01Z","generation":5,"labels":{"app":"nodejs","component":"backend","release":"stable"},"name":"bikeinfra","namespace":"ip-dashboard","resourceVersion":"4833747662","uid":"df181a63-6ebb-4b99-be8c-c2614bd117b9"},"spec":{"progressDeadlineSeconds":600,"replicas":1,"revisionHistoryLimit":10,"selector":{"matchLabels":{"app":"nodejs","component":"backend","release":"stable"}},"strategy":{"rollingUpdate":{"maxSurge":2,"maxUnavailable":0},"type":"RollingUpdate"},"template":{"metadata":{"annotations":{"kubectl.kubernetes.io/restartedAt":"2026-02-20T12:36:02+01:00"},"creationTimestamp":null,"labels":{"app":"nodejs","component":"backend","release":"stable"}},"spec":{"affinity":{"podAntiAffinity":{"requiredDuringSchedulingIgnoredDuringExecution":[{"labelSelector":{"matchLabels":{"app":"nodejs","component":"backend","release":"stable"}},"topologyKey":"kubernetes.io/hostname"}]}},"containers":[{"image":"registry.git.nrw/uni-ms/sitcom/intelligent-pendeln/ip-deployment/bikeinfra:latest","imagePullPolicy":"Always","name":"bikeinfra","ports":[{"containerPort":8000,"name":"http","protocol":"TCP"}],"resources":{"limits":{"cpu":"600m","ephemeral-storage":"1Gi","memory":"1Gi"},"requests":{"cpu":"10m","ephemeral-storage":"1Gi","memory":"128Mi"}},"securityContext":{"allowPrivilegeEscalation":false,"readOnlyRootFilesystem":false},"terminationMessagePath":"/dev/termination-log","terminationMessagePolicy":"File","volumeMounts":[{"mountPath":"/apps/out","name":"out"}]}],"dnsPolicy":"ClusterFirst","imagePullSecrets":[{"name":"ip-regcred-new"},{"name":"ip-regcred-new"}],"restartPolicy":"Always","schedulerName":"default-scheduler","securityContext":{},"terminationGracePeriodSeconds":30,"volumes":[{"name":"out","persistentVolumeClaim":{"claimName":"bikeinfra-storage"}}]}}},"status":{"conditions":[{"lastTransitionTime":"2026-01-15T07:51:59Z","lastUpdateTime":"2026-01-15T07:51:59Z","message":"Deployment does not have minimum availability.","reason":"MinimumReplicasUnavailable","status":"False","type":"Available"},{"lastTransitionTime":"2026-02-20T11:36:02Z","lastUpdateTime":"2026-02-20T11:36:02Z","message":"pods \"bikeinfra-85f66f546b-vl42v\" is forbidden: exceeded quota: ip-dashboard, requested: limits.memory=1Gi, used: limits.memory=32256Mi, limited: limits.memory=32Gi","reason":"FailedCreate","status":"True","type":"ReplicaFailure"},{"lastTransitionTime":"2026-02-20T11:50:07Z","lastUpdateTime":"2026-02-20T11:50:07Z","message":"ReplicaSet \"bikeinfra-b9b88bb6b\" has timed out progressing.","reason":"ProgressDeadlineExceeded","status":"False","type":"Progressing"}],"observedGeneration":5,"replicas":1,"unavailableReplicas":2,"updatedReplicas":1}}
+    creationTimestamp: "2025-10-10T09:34:01Z"
+    generation: 10
+    labels:
+      app: nodejs
+      component: backend
+      release: stable
+    name: bikeinfra
+    namespace: ip-dashboard
+    resourceVersion: "5742953120"
+    uid: df181a63-6ebb-4b99-be8c-c2614bd117b9
+  spec:
+    progressDeadlineSeconds: 600
+    replicas: 1
+    revisionHistoryLimit: 10
+    selector:
+      matchLabels:
+        app: nodejs
+        component: backend
+        release: stable
+    strategy:
+      rollingUpdate:
+        maxSurge: 2
+        maxUnavailable: 0
+      type: RollingUpdate
+    template:
+      metadata:
+        annotations:
+          kubectl.kubernetes.io/restartedAt: "2026-03-13T10:46:00+01:00"
+        labels:
+          app: nodejs
+          component: backend
+          release: stable
+      spec:
+        affinity:
+          podAntiAffinity:
+            requiredDuringSchedulingIgnoredDuringExecution:
+            - labelSelector:
+                matchLabels:
+                  app: nodejs
+                  component: backend
+                  release: stable
+              topologyKey: kubernetes.io/hostname
+        containers:
+        - image: registry.git.nrw/uni-ms/sitcom/intelligent-pendeln/ip-deployment/bikeinfra:latest
+          imagePullPolicy: Always
+          name: bikeinfra
+          ports:
+          - containerPort: 8000
+            name: http
+            protocol: TCP
+          resources:
+            limits:
+              cpu: 600m
+              ephemeral-storage: 1Gi
+              memory: 1Gi
+            requests:
+              cpu: 10m
+              ephemeral-storage: 1Gi
+              memory: 128Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: false
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+          volumeMounts:
+          - mountPath: /apps/out
+            name: out
+        dnsPolicy: ClusterFirst
+        imagePullSecrets:
+        - name: gitlab-registry-secret
+        - name: ip-regcred-new
+        restartPolicy: Always
+        schedulerName: default-scheduler
+        securityContext: {}
+        terminationGracePeriodSeconds: 30
+        volumes:
+        - name: out
+          persistentVolumeClaim:
+            claimName: bikeinfra-storage
+  status:
+    availableReplicas: 1
+    conditions:
+    - lastTransitionTime: "2026-06-15T02:49:01Z"
+      lastUpdateTime: "2026-06-15T02:50:37Z"
+      message: ReplicaSet "bikeinfra-6bcc67bf9d" has successfully progressed.
+      reason: NewReplicaSetAvailable
+      status: "True"
+      type: Progressing
+    - lastTransitionTime: "2026-09-22T08:47:25Z"
+      lastUpdateTime: "2026-09-22T08:47:25Z"
+      message: Deployment has minimum availability.
+      reason: MinimumReplicasAvailable
+      status: "True"
+      type: Available
+    observedGeneration: 10
+    readyReplicas: 1
+    replicas: 1
+    terminatingReplicas: 0
+    updatedReplicas: 1
+- apiVersion: apps/v1
+  kind: Deployment
+  metadata:
+    annotations:
+      deployment.kubernetes.io/revision: "24"
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"apps/v1","kind":"Deployment","metadata":{"annotations":{"deployment.kubernetes.io/revision":"10"},"creationTimestamp":"2025-08-22T13:09:42Z","generation":11,"labels":{"app":"nextjs","component":"frontend","release":"stable"},"name":"frontend","namespace":"ip-dashboard","resourceVersion":"4833747663","uid":"808e2aea-4877-4f45-a47d-d7a0d789c016"},"spec":{"progressDeadlineSeconds":600,"replicas":2,"revisionHistoryLimit":10,"selector":{"matchLabels":{"app":"nextjs","component":"frontend","release":"stable"}},"strategy":{"rollingUpdate":{"maxSurge":2,"maxUnavailable":0},"type":"RollingUpdate"},"template":{"metadata":{"annotations":{"kubectl.kubernetes.io/restartedAt":"2026-02-20T12:36:02+01:00"},"creationTimestamp":null,"labels":{"app":"nextjs","component":"frontend","release":"stable"}},"spec":{"affinity":{"podAntiAffinity":{"requiredDuringSchedulingIgnoredDuringExecution":[{"labelSelector":{"matchLabels":{"app":"nextjs","component":"frontend","release":"stable"}},"topologyKey":"kubernetes.io/hostname"}]}},"containers":[{"image":"registry.git.nrw/uni-ms/sitcom/intelligent-pendeln/ip-deployment/ip-dash-2","imagePullPolicy":"Always","name":"frontend","ports":[{"containerPort":3000,"name":"http","protocol":"TCP"}],"resources":{"limits":{"cpu":"200m","ephemeral-storage":"1Gi","memory":"128Mi"},"requests":{"cpu":"10m","ephemeral-storage":"1Gi","memory":"128Mi"}},"securityContext":{"allowPrivilegeEscalation":false,"readOnlyRootFilesystem":true,"runAsGroup":1000,"runAsUser":1000},"terminationMessagePath":"/dev/termination-log","terminationMessagePolicy":"File"}],"dnsPolicy":"ClusterFirst","imagePullSecrets":[{"name":"ip-regcred-new"},{"name":"ip-regcred-new"}],"restartPolicy":"Always","schedulerName":"default-scheduler","securityContext":{"runAsNonRoot":true},"terminationGracePeriodSeconds":30}}},"status":{"conditions":[{"lastTransitionTime":"2026-01-15T07:16:36Z","lastUpdateTime":"2026-01-15T07:16:36Z","message":"Deployment does not have minimum availability.","reason":"MinimumReplicasUnavailable","status":"False","type":"Available"},{"lastTransitionTime":"2026-02-20T11:36:02Z","lastUpdateTime":"2026-02-20T11:36:02Z","message":"pods \"frontend-7cb6d5bb5d-kqkbh\" is forbidden: exceeded quota: ip-dashboard, requested: limits.ephemeral-storage=1Gi, used: limits.ephemeral-storage=16Gi, limited: limits.ephemeral-storage=16Gi","reason":"FailedCreate","status":"True","type":"ReplicaFailure"},{"lastTransitionTime":"2026-02-20T11:50:07Z","lastUpdateTime":"2026-02-20T11:50:07Z","message":"ReplicaSet \"frontend-7b9f75554\" has timed out progressing.","reason":"ProgressDeadlineExceeded","status":"False","type":"Progressing"}],"observedGeneration":11,"replicas":3,"unavailableReplicas":4,"updatedReplicas":2}}
+    creationTimestamp: "2025-08-22T13:09:42Z"
+    generation: 26
+    labels:
+      app: nextjs
+      component: frontend
+      release: stable
+    name: frontend
+    namespace: ip-dashboard
+    resourceVersion: "5710980914"
+    uid: 808e2aea-4877-4f45-a47d-d7a0d789c016
+  spec:
+    progressDeadlineSeconds: 600
+    replicas: 1
+    revisionHistoryLimit: 10
+    selector:
+      matchLabels:
+        app: nextjs
+        component: frontend
+        release: stable
+    strategy:
+      rollingUpdate:
+        maxSurge: 2
+        maxUnavailable: 0
+      type: RollingUpdate
+    template:
+      metadata:
+        annotations:
+          kubectl.kubernetes.io/restartedAt: "2026-03-12T13:51:28+01:00"
+        labels:
+          app: nextjs
+          component: frontend
+          release: stable
+      spec:
+        affinity:
+          podAntiAffinity:
+            requiredDuringSchedulingIgnoredDuringExecution:
+            - labelSelector:
+                matchLabels:
+                  app: nextjs
+                  component: frontend
+                  release: stable
+              topologyKey: kubernetes.io/hostname
+        containers:
+        - image: registry.git.nrw/uni-ms/sitcom/intelligent-pendeln/ip-deployment/ip-dash-2:corner-weights-4
+          imagePullPolicy: Always
+          name: frontend
+          ports:
+          - containerPort: 3000
+            name: http
+            protocol: TCP
+          resources:
+            limits:
+              cpu: 200m
+              ephemeral-storage: 1Gi
+              memory: 128Mi
+            requests:
+              cpu: 10m
+              ephemeral-storage: 1Gi
+              memory: 128Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            runAsGroup: 1000
+            runAsUser: 1000
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+        dnsPolicy: ClusterFirst
+        imagePullSecrets:
+        - name: gitlab-registry-secret
+        - name: ip-regcred-new
+        restartPolicy: Always
+        schedulerName: default-scheduler
+        securityContext:
+          runAsNonRoot: true
+        terminationGracePeriodSeconds: 30
+  status:
+    availableReplicas: 1
+    conditions:
+    - lastTransitionTime: "2026-02-27T13:12:12Z"
+      lastUpdateTime: "2026-08-26T14:15:26Z"
+      message: ReplicaSet "frontend-67845bf798" has successfully progressed.
+      reason: NewReplicaSetAvailable
+      status: "True"
+      type: Progressing
+    - lastTransitionTime: "2026-09-15T11:07:56Z"
+      lastUpdateTime: "2026-09-15T11:07:56Z"
+      message: Deployment has minimum availability.
+      reason: MinimumReplicasAvailable
+      status: "True"
+      type: Available
+    observedGeneration: 26
+    readyReplicas: 1
+    replicas: 1
+    terminatingReplicas: 0
+    updatedReplicas: 1
+- apiVersion: apps/v1
+  kind: Deployment
+  metadata:
+    annotations:
+      deployment.kubernetes.io/revision: "1"
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"apps/v1","kind":"Deployment","metadata":{"annotations":{},"labels":{"app":"nginx","component":"frontend","release":"stable"},"name":"nginx","namespace":"ip-dashboard"},"spec":{"replicas":2,"selector":{"matchLabels":{"app":"nginx","component":"frontend","release":"stable"}},"strategy":{"rollingUpdate":{"maxSurge":2,"maxUnavailable":0}},"template":{"metadata":{"labels":{"app":"nginx","component":"frontend","release":"stable"}},"spec":{"affinity":{"podAntiAffinity":{"requiredDuringSchedulingIgnoredDuringExecution":[{"labelSelector":{"matchLabels":{"app":"nginx","component":"frontend","release":"stable"}},"topologyKey":"kubernetes.io/hostname"}]}},"containers":[{"image":"nginx:latest","name":"nginx","ports":[{"containerPort":80,"name":"http"}],"resources":{"limits":{"cpu":"200m","ephemeral-storage":"1Gi","memory":"128Mi"},"requests":{"cpu":"10m","ephemeral-storage":"1Gi","memory":"128Mi"}},"volumeMounts":[{"mountPath":"/etc/nginx/conf.d/default.conf","name":"nginx-config","readOnly":true,"subPath":"prod.conf"}]}],"volumes":[{"configMap":{"name":"nginx-config"},"name":"nginx-config"}]}}}}
+    creationTimestamp: "2025-08-22T13:09:44Z"
+    generation: 1
+    labels:
+      app: nginx
+      component: frontend
+      release: stable
+    name: nginx
+    namespace: ip-dashboard
+    resourceVersion: "5711359739"
+    uid: 44aa5276-8235-43e4-8379-261d7fffb9f2
+  spec:
+    progressDeadlineSeconds: 600
+    replicas: 2
+    revisionHistoryLimit: 10
+    selector:
+      matchLabels:
+        app: nginx
+        component: frontend
+        release: stable
+    strategy:
+      rollingUpdate:
+        maxSurge: 2
+        maxUnavailable: 0
+      type: RollingUpdate
+    template:
+      metadata:
+        labels:
+          app: nginx
+          component: frontend
+          release: stable
+      spec:
+        affinity:
+          podAntiAffinity:
+            requiredDuringSchedulingIgnoredDuringExecution:
+            - labelSelector:
+                matchLabels:
+                  app: nginx
+                  component: frontend
+                  release: stable
+              topologyKey: kubernetes.io/hostname
+        containers:
+        - image: nginx:latest
+          imagePullPolicy: Always
+          name: nginx
+          ports:
+          - containerPort: 80
+            name: http
+            protocol: TCP
+          resources:
+            limits:
+              cpu: 200m
+              ephemeral-storage: 1Gi
+              memory: 128Mi
+            requests:
+              cpu: 10m
+              ephemeral-storage: 1Gi
+              memory: 128Mi
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+          volumeMounts:
+          - mountPath: /etc/nginx/conf.d/default.conf
+            name: nginx-config
+            readOnly: true
+            subPath: prod.conf
+        dnsPolicy: ClusterFirst
+        restartPolicy: Always
+        schedulerName: default-scheduler
+        securityContext: {}
+        terminationGracePeriodSeconds: 30
+        volumes:
+        - configMap:
+            defaultMode: 420
+            name: nginx-config
+          name: nginx-config
+  status:
+    availableReplicas: 2
+    conditions:
+    - lastTransitionTime: "2025-08-22T13:09:45Z"
+      lastUpdateTime: "2025-08-22T13:09:57Z"
+      message: ReplicaSet "nginx-794c57ccd9" has successfully progressed.
+      reason: NewReplicaSetAvailable
+      status: "True"
+      type: Progressing
+    - lastTransitionTime: "2026-09-15T12:22:23Z"
+      lastUpdateTime: "2026-09-15T12:22:23Z"
+      message: Deployment has minimum availability.
+      reason: MinimumReplicasAvailable
+      status: "True"
+      type: Available
+    observedGeneration: 1
+    readyReplicas: 2
+    replicas: 2
+    terminatingReplicas: 0
+    updatedReplicas: 2
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"v1","kind":"Service","metadata":{"annotations":{"networking.istio.io/exportTo":"istio-ingressgateway"},"labels":{"app":"django","component":"backend","release":"stable"},"name":"bi-backend","namespace":"ip-dashboard"},"spec":{"ports":[{"name":"http","port":80,"protocol":"TCP","targetPort":8000}],"selector":{"app":"django","component":"backend","release":"stable"}}}
+      networking.istio.io/exportTo: istio-ingressgateway
+    creationTimestamp: "2025-08-22T13:09:49Z"
+    labels:
+      app: django
+      component: backend
+      release: stable
+    name: bi-backend
+    namespace: ip-dashboard
+    resourceVersion: "4150896800"
+    uid: 6283bd82-c203-4480-8ec5-b10cf5ca42ee
+  spec:
+    clusterIP: 10.52.1.88
+    clusterIPs:
+    - 10.52.1.88
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - name: http
+      port: 80
+      protocol: TCP
+      targetPort: 8000
+    selector:
+      app: django
+      component: backend
+      release: stable
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"v1","kind":"Service","metadata":{"annotations":{"networking.istio.io/exportTo":"istio-ingressgateway"},"labels":{"app":"nodejs","component":"backend","release":"stable"},"name":"bikeinfa","namespace":"ip-dashboard"},"spec":{"ports":[{"name":"http","port":80,"protocol":"TCP","targetPort":8000}],"selector":{"app":"nodejs","component":"backend","release":"stable"}}}
+      networking.istio.io/exportTo: istio-ingressgateway
+    creationTimestamp: "2025-08-20T09:54:37Z"
+    labels:
+      app: nodejs
+      component: backend
+      release: stable
+    name: bikeinfa
+    namespace: ip-dashboard
+    resourceVersion: "4142787651"
+    uid: 808895d8-5ad9-4bec-ae3a-773db17aaff5
+  spec:
+    clusterIP: 10.52.1.77
+    clusterIPs:
+    - 10.52.1.77
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - name: http
+      port: 80
+      protocol: TCP
+      targetPort: 8000
+    selector:
+      app: nodejs
+      component: backend
+      release: stable
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"v1","kind":"Service","metadata":{"annotations":{"networking.istio.io/exportTo":"istio-ingressgateway"},"labels":{"app":"nodejs","component":"backend","release":"stable"},"name":"bikeinfra","namespace":"ip-dashboard"},"spec":{"ports":[{"name":"http","port":80,"protocol":"TCP","targetPort":8000}],"selector":{"app":"nodejs","component":"backend","release":"stable"}}}
+      networking.istio.io/exportTo: istio-ingressgateway
+    creationTimestamp: "2025-08-22T13:09:51Z"
+    labels:
+      app: nodejs
+      component: backend
+      release: stable
+    name: bikeinfra
+    namespace: ip-dashboard
+    resourceVersion: "4150845589"
+    uid: 74715568-1bf0-4522-a607-5b712d560800
+  spec:
+    clusterIP: 10.52.2.49
+    clusterIPs:
+    - 10.52.2.49
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - name: http
+      port: 80
+      protocol: TCP
+      targetPort: 8000
+    selector:
+      app: nodejs
+      component: backend
+      release: stable
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"v1","kind":"Service","metadata":{"annotations":{"networking.istio.io/exportTo":"istio-ingressgateway"},"labels":{"app":"nextjs","component":"frontend","release":"stable"},"name":"frontend","namespace":"ip-dashboard"},"spec":{"ports":[{"name":"http","port":80,"protocol":"TCP","targetPort":3000}],"selector":{"app":"nextjs","component":"frontend","release":"stable"}}}
+      networking.istio.io/exportTo: istio-ingressgateway
+    creationTimestamp: "2025-08-22T13:09:43Z"
+    labels:
+      app: nextjs
+      component: frontend
+      release: stable
+    name: frontend
+    namespace: ip-dashboard
+    resourceVersion: "4150845182"
+    uid: 52d8952a-6536-4b65-9634-ffc623aaad08
+  spec:
+    clusterIP: 10.52.2.74
+    clusterIPs:
+    - 10.52.2.74
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - name: http
+      port: 80
+      protocol: TCP
+      targetPort: 3000
+    selector:
+      app: nextjs
+      component: frontend
+      release: stable
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"v1","kind":"Service","metadata":{"annotations":{"networking.istio.io/exportTo":"istio-ingressgateway"},"labels":{"app":"nginx","component":"frontend","release":"stable"},"name":"nginx","namespace":"ip-dashboard"},"spec":{"ports":[{"name":"http","port":80,"protocol":"TCP","targetPort":"http"}],"selector":{"app":"nginx","component":"frontend","release":"stable"}}}
+      networking.istio.io/exportTo: istio-ingressgateway
+    creationTimestamp: "2025-08-22T13:09:46Z"
+    labels:
+      app: nginx
+      component: frontend
+      release: stable
+    name: nginx
+    namespace: ip-dashboard
+    resourceVersion: "4150845335"
+    uid: 8c32c9d0-be5d-42ee-ba37-76fa4b21f201
+  spec:
+    clusterIP: 10.52.3.207
+    clusterIPs:
+    - 10.52.3.207
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - name: http
+      port: 80
+      protocol: TCP
+      targetPort: http
+    selector:
+      app: nginx
+      component: frontend
+      release: stable
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: PersistentVolumeClaim
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"v1","kind":"PersistentVolumeClaim","metadata":{"annotations":{},"name":"bi-storage","namespace":"ip-dashboard"},"spec":{"accessModes":["ReadWriteOnce"],"resources":{"requests":{"storage":"16Gi"}},"storageClassName":"cinderbronze"}}
+      pv.kubernetes.io/bind-completed: "yes"
+      pv.kubernetes.io/bound-by-controller: "yes"
+      volume.beta.kubernetes.io/storage-provisioner: cinder.csi.openstack.org
+      volume.kubernetes.io/storage-provisioner: cinder.csi.openstack.org
+    creationTimestamp: "2025-08-22T13:09:49Z"
+    finalizers:
+    - kubernetes.io/pvc-protection
+    name: bi-storage
+    namespace: ip-dashboard
+    resourceVersion: "4150845658"
+    uid: 0d1167fb-9fb1-4d18-9d23-22731c38f151
+  spec:
+    accessModes:
+    - ReadWriteOnce
+    resources:
+      requests:
+        storage: 16Gi
+    storageClassName: cinderbronze
+    volumeMode: Filesystem
+    volumeName: pvc-0d1167fb-9fb1-4d18-9d23-22731c38f151
+  status:
+    accessModes:
+    - ReadWriteOnce
+    capacity:
+      storage: 16Gi
+    phase: Bound
+- apiVersion: v1
+  kind: PersistentVolumeClaim
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"v1","kind":"PersistentVolumeClaim","metadata":{"annotations":{},"name":"bikeinfra-storage","namespace":"ip-dashboard"},"spec":{"accessModes":["ReadWriteOnce"],"resources":{"requests":{"storage":"8Gi"}},"storageClassName":"cinderbronze"}}
+      pv.kubernetes.io/bind-completed: "yes"
+      pv.kubernetes.io/bound-by-controller: "yes"
+      volume.beta.kubernetes.io/storage-provisioner: cinder.csi.openstack.org
+      volume.kubernetes.io/storage-provisioner: cinder.csi.openstack.org
+    creationTimestamp: "2025-10-10T09:33:25Z"
+    finalizers:
+    - kubernetes.io/pvc-protection
+    name: bikeinfra-storage
+    namespace: ip-dashboard
+    resourceVersion: "4332286235"
+    uid: e5729c07-0022-4c71-b8d2-00a0e629bb87
+  spec:
+    accessModes:
+    - ReadWriteOnce
+    resources:
+      requests:
+        storage: 8Gi
+    storageClassName: cinderbronze
+    volumeMode: Filesystem
+    volumeName: pvc-e5729c07-0022-4c71-b8d2-00a0e629bb87
+  status:
+    accessModes:
+    - ReadWriteOnce
+    capacity:
+      storage: 8Gi
+    phase: Bound
+- apiVersion: v1
+  data:
+    ca-crl.pem: ""
+  kind: ConfigMap
+  metadata:
+    creationTimestamp: "2025-11-18T07:06:57Z"
+    labels:
+      istio.io/config: "true"
+    name: istio-ca-crl
+    namespace: ip-dashboard
+    resourceVersion: "4480837815"
+    uid: 56efafbe-e6ea-41f8-b285-1ee403b90064
+- apiVersion: v1
+  data:
+    root-cert.pem: |
+      -----BEGIN CERTIFICATE-----
+      MIIC4zCCAkSgAwIBAgIUJlGmtsxxqqfH7GkMKxFxRWAA9PowCgYIKoZIzj0EAwIw
+      ezELMAkGA1UEBhMCREUxHDAaBgNVBAgME05vcmRyaGVpbi1XZXN0ZmFsZW4xETAP
+      BgNVBAcMCE3DvG5zdGVyMR4wHAYDVQQKDBVVbml2ZXJzaXTDpHQgTcO8bnN0ZXIx
+      GzAZBgNVBAMMEkt1YmUgSXN0aW8gUm9vdCBDQTAeFw0yNjA2MTUwNzUzMjJaFw0z
+      NjA2MTIwNzUzMjJaMHsxCzAJBgNVBAYTAkRFMRwwGgYDVQQIDBNOb3JkcmhlaW4t
+      V2VzdGZhbGVuMREwDwYDVQQHDAhNw7xuc3RlcjEeMBwGA1UECgwVVW5pdmVyc2l0
+      w6R0IE3DvG5zdGVyMRswGQYDVQQDDBJLdWJlIElzdGlvIFJvb3QgQ0EwgZswEAYH
+      KoZIzj0CAQYFK4EEACMDgYYABAB3tzEwTAfwrxOcfgnOLvRA9sDSaWtIxRGoXydf
+      k3zwjNY9J7Lat0c5qyn0SxBJHJfv5VpFmA7hvebFZFdlneZEfQFLNJpl2hcnpFpJ
+      N9+reigUxpBzzEI/41/i+j8Y8E2JrkJMQfjLb56z9PEtFHUmTlN4xD4hH4Z2NlU4
+      M8otCIJ/86NjMGEwDwYDVR0TAQH/BAUwAwEB/zAOBgNVHQ8BAf8EBAMCAYYwHQYD
+      VR0OBBYEFPYQchfw/xZh6d3dgDybadL09gITMB8GA1UdIwQYMBaAFPYQchfw/xZh
+      6d3dgDybadL09gITMAoGCCqGSM49BAMCA4GMADCBiAJCAZ7vh20ve5hCDRaEZH1r
+      Dz3OOU9WZnMWeS+tNU3H+LmoHJOSKPl4pwm51vfVh+H+yPKG9UbEl+EriSGt3JpK
+      ZfjwAkIA5JRUjYbaim+Rk4UFX7dheU9I9LED+Pva8lHMWKDnTa0XHlblIMf+YczZ
+      /8utS0I/e//2occaI1EZSp8pJOBzQUo=
+      -----END CERTIFICATE-----
+  kind: ConfigMap
+  metadata:
+    creationTimestamp: "2025-07-04T12:07:17Z"
+    labels:
+      istio.io/config: "true"
+    name: istio-ca-root-cert
+    namespace: ip-dashboard
+    resourceVersion: "5308401676"
+    uid: 3181dd7b-a6a5-4771-8867-25d42fe827fb
+- apiVersion: v1
+  data:
+    ca.crt: |
+      -----BEGIN CERTIFICATE-----
+      MIICyzCCAbOgAwIBAgIBADANBgkqhkiG9w0BAQsFADAVMRMwEQYDVQQDEwprdWJl
+      cm5ldGVzMB4XDTIxMDYyNjA5MDYwMloXDTMxMDYyNDA5MTEwMlowFTETMBEGA1UE
+      AxMKa3ViZXJuZXRlczCCASIwDQYJKoZIhvcNAQEBBQADggEPADCCAQoCggEBAKTy
+      vNxss09+QT5kYup9OCyk48I7VvqNo+YvMdkcu6zs2GKodAUY7gCkupDOwwiICGNE
+      1/1UtHZHkwXlpozvcp7qVk/EKSibo1SMHSttkkM6+rugnyQppWTCZLj8XFu1PZ0e
+      ayRX7GxuhKW/H28HnnTghUI6nNTUVc7ZqaL4BW6++3/miN4H022uBg8oBWKdNPmu
+      RDGIKl3Earustg9PSetnDMafSh1uhCfcv1G4GmV42kqo501PHio7LXyJGAAxSGXp
+      piIY/9ozaPtaqK1bC5R3gUxiSYFJVG2MfwUkR0g2LvOCiBN5OdaW1dxW5SA+jKLE
+      QM982rNEuhM1zsTjcWkCAwEAAaMmMCQwDgYDVR0PAQH/BAQDAgKkMBIGA1UdEwEB
+      /wQIMAYBAf8CAQAwDQYJKoZIhvcNAQELBQADggEBAKImwfgV5rixXynafyCyjrp6
+      hkCkRMMnZlMDAszSaVmPT0iQhKrUHRHTzAclSOqGsd95RSFq4yxpLAr9dznTRKwX
+      GkBbRfK97mJee0Gi8VlXPKd5GGo7aNcfJ9ScS2LDULI5+zY7ZblzfNgINmIc5VxH
+      0hnM0bUtUE0Ix7XvLym9V3ZIUSJkhEo2QEeCp425I1ne6+u4PrlznGgkHD+3x8LA
+      gV57F3aQZjFYUHQOVrv1rd+oGuLXX31Wzep5kJpmlsRbJEWBs4Yah/f62zhoz7SG
+      +Qqlx4N/9GYj1cPtLhaQPr1tlVKaxJwU1I8w7VLZr5U8zRblt6shG7w5F0Lp4G4=
+      -----END CERTIFICATE-----
+  kind: ConfigMap
+  metadata:
+    annotations:
+      kubernetes.io/description: Contains a CA bundle that can be used to verify the
+        kube-apiserver when using internal endpoints such as the internal service
+        IP or kubernetes.default.svc. No other usage is guaranteed across distributions
+        of Kubernetes clusters.
+    creationTimestamp: "2025-07-04T12:07:17Z"
+    name: kube-root-ca.crt
+    namespace: ip-dashboard
+    resourceVersion: "3973601269"
+    uid: 4b648d03-fa5c-4f84-91d2-4a3cc842a4d1
+- apiVersion: v1
+  data:
+    prod.conf: |
+      server {
+          listen       3000;
+
+          location /bicycle_infra/ {
+              proxy_pass   http://bikeinfra:8000/;
+          }
+
+          location /bike_data/ {
+              proxy_pass   http://osem-data-fetcher:8000/;
+              #proxy_redirect http://127.0.0.1:8000 http://localhost/bike_data;
+
+              proxy_set_header Host $host;
+              proxy_set_header X-Real-IP $remote_addr;
+              proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+              proxy_set_header X-Forwarded-Proto $scheme;
+
+              # Prevent timeouts
+              fastcgi_read_timeout        900;
+              proxy_connect_timeout       900;
+              proxy_send_timeout          900;
+              proxy_read_timeout          900;
+              send_timeout                900;
+
+              # Ensure Django sees the correct script name
+              proxy_set_header SCRIPT_NAME /bike_data;
+
+              # Ensure trailing slashes are handled correctly
+              rewrite ^/bike_data$ /bike_data/ permanent;
+          }
+
+          location /bike_data/admin/ {
+              return 404;
+          }
+          location /admin/ {
+              return 404;
+          }
+
+          location / {
+              proxy_pass   http://ip-dash:3000/;
+              #proxy_redirect http://127.0.0.1:8000 http://localhost/bike_data;
+
+              proxy_set_header Host $host;
+              proxy_set_header X-Real-IP $remote_addr;
+              proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+              proxy_set_header X-Forwarded-Proto $scheme;
+          }
+
+          location /_next/ {
+              proxy_pass   http://ip-dash:3000/_next/;
+
+              proxy_set_header Host $host;
+              proxy_set_header X-Real-IP $remote_addr;
+              proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+              proxy_set_header X-Forwarded-Proto $scheme;
+          }
+
+      }
+  kind: ConfigMap
+  metadata:
+    creationTimestamp: "2025-08-13T20:09:19Z"
+    name: nginx-conf
+    namespace: ip-dashboard
+    resourceVersion: "4118782629"
+    uid: 1697e575-08b2-454c-a8a9-6331b86b3334
+- apiVersion: v1
+  data:
+    prod.conf: |
+      server {
+          listen       80;
+
+          location /bicycle_infra/ {
+              proxy_pass   http://bikeinfra.ip-dashboard.svc.cluster.local:80/;
+          }
+
+          location /bike_data/ {
+              proxy_pass   http://bi-backend.ip-dashboard.svc.cluster.local:80/;
+
+              proxy_set_header Host $host;
+              proxy_set_header X-Real-IP $remote_addr;
+              proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+              proxy_set_header X-Forwarded-Proto $scheme;
+
+              # Prevent timeouts
+              fastcgi_read_timeout        900;
+              proxy_connect_timeout       900;
+              proxy_send_timeout          900;
+              proxy_read_timeout          900;
+              send_timeout                900;
+
+              # Ensure Django sees the correct script name
+              proxy_set_header SCRIPT_NAME /bike_data;
+
+              # Ensure trailing slashes are handled correctly
+              rewrite ^/bike_data$ /bike_data/ permanent;
+          }
+
+          #location /bike_data/admin/ {
+          #    return 404;
+          #}
+          #location /admin/ {
+          #    return 404;
+          #}
+
+          location / {
+              proxy_pass   http://frontend.ip-dashboard.svc.cluster.local:80/;
+
+              proxy_set_header Host $host;
+              proxy_set_header X-Real-IP $remote_addr;
+              proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+              proxy_set_header X-Forwarded-Proto $scheme;
+          }
+
+          location /_next/ {
+              proxy_pass   http://frontend.ip-dashboard.svc.cluster.local:80/_next/;
+
+              proxy_set_header Host $host;
+              proxy_set_header X-Real-IP $remote_addr;
+              proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+              proxy_set_header X-Forwarded-Proto $scheme;
+          }
+
+      }
+  kind: ConfigMap
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"v1","data":{"prod.conf":"server {\n    listen       80;\n\n    location /bicycle_infra/ {\n        proxy_pass   http://bikeinfra.ip-dashboard.svc.cluster.local:80/;\n    }\n\n    location /bike_data/ {\n        proxy_pass   http://bi-backend.ip-dashboard.svc.cluster.local:80/;\n\n        proxy_set_header Host $host;\n        proxy_set_header X-Real-IP $remote_addr;\n        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;\n        proxy_set_header X-Forwarded-Proto $scheme;\n\n        # Prevent timeouts\n        fastcgi_read_timeout        900;\n        proxy_connect_timeout       900;\n        proxy_send_timeout          900;\n        proxy_read_timeout          900;\n        send_timeout                900;\n\n        # Ensure Django sees the correct script name\n        proxy_set_header SCRIPT_NAME /bike_data;\n\n        # Ensure trailing slashes are handled correctly\n        rewrite ^/bike_data$ /bike_data/ permanent;\n    }\n\n    #location /bike_data/admin/ {\n    #    return 404;\n    #}\n    #location /admin/ {\n    #    return 404;\n    #}\n\n    location / {\n        proxy_pass   http://frontend.ip-dashboard.svc.cluster.local:80/;\n\n        proxy_set_header Host $host;\n        proxy_set_header X-Real-IP $remote_addr;\n        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;\n        proxy_set_header X-Forwarded-Proto $scheme;\n    }\n\n    location /_next/ {\n        proxy_pass   http://frontend.ip-dashboard.svc.cluster.local:80/_next/;\n\n        proxy_set_header Host $host;\n        proxy_set_header X-Real-IP $remote_addr;\n        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;\n        proxy_set_header X-Forwarded-Proto $scheme;\n    }\n\n}\n"},"kind":"ConfigMap","metadata":{"annotations":{},"name":"nginx-config","namespace":"ip-dashboard"}}
+    creationTimestamp: "2025-08-22T13:09:44Z"
+    name: nginx-config
+    namespace: ip-dashboard
+    resourceVersion: "4214789344"
+    uid: 204b0fd2-c50f-40d1-b21f-edeb86289fcc
+kind: List
+metadata:
+  resourceVersion: ""
