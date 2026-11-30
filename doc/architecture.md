@@ -60,8 +60,8 @@ Registry for all project images: `registry.git.nrw/uni-ms/sitcom/intelligent-pen
 |---|---|---|---|
 | frontend | `github.com/sitcomlab/iip-dash_2` | `sitcomlab` org ✅ | branch `main` = production |
 | K8s manifests | same repo, branch `origin/deployment` | `sitcomlab` org ✅ | ⚠️ stale, see §9 |
-| `bi-backend` | `github.com/Rajasirpi/IP-OSeM-Backend` | 🔴 personal, departed | submodule |
-| `bikeinfra` | `github.com/niebl/OSMBicycleInfrastructure` | 🔴 personal, departed | submodule |
+| `bi-backend` | `github.com/Rajasirpi/IP-OSeM-Backend` | 🔴 personal, no longer working on project | submodule |
+| `bikeinfra` | `github.com/niebl/OSMBicycleInfrastructure` | 🔴 personal, no longer working on project | submodule |
 
 🔴 **Both backend repositories sit on the personal GitHub accounts of developers who have left.** Combined with `:latest` images that cannot be rolled back, the source is the only recovery path for those services — and the faculty does not control it. See `access-and-credentials.md` §5 for the transfer plan.
 
@@ -209,8 +209,8 @@ Summary only — full detail, rotation procedures and the offboarding checklist 
 |---|---|---|---|
 | `gitlab-registry-secret` | `registry.git.nrw` | `gitlab+deploy-token-45` | ✅ project-owned · 🔴 expires ~2 months |
 | `ip-regcred-new` | `http://registry.git.nrw/` | `alex.rump` | ⚠️ personal, malformed key |
-| `gitlab-regcred` | `registry.git.nrw` | `s.rajasirpi` *(departed)* | ❌ delete |
-| `regcred` | `zivgitlab.wwu.io` | `f_nieb02` *(departed)* | ❌ delete |
+| `gitlab-regcred` | `registry.git.nrw` | `s.rajasirpi` *(no longer working on project)* | ❌ delete |
+| `regcred` | `zivgitlab.wwu.io` | `f_nieb02` *(no longer working on project)* | ❌ delete |
 | `ipdash-certificate` | — | cert-manager | ✅ auto-renewing to 2027-02-08 |
 
 The cluster **never pulls from GitHub**. GitHub holds source only; images come from `registry.git.nrw`.
@@ -226,7 +226,7 @@ The cluster **never pulls from GitHub**. GitHub holds source only; images come f
 7. `bikeinfra` PVC mounted at a path the application does not appear to use
 8. No backups of either PVC; `reclaimPolicy: Delete`
 9. Münster and Osnabrück pages are near-duplicates — layout changes must be applied to both
-10. Two dead credentials for departed staff still present in the namespace
+10. Two dead credentials for no longer working on project staff still present in the namespace
 11. `Dockerfile` uses `FROM node:latest` and `npm install` — not reproducible; should be `node:20-bookworm` and `npm ci`
 12. 39 pre-existing Dependabot advisories on the frontend (known noise for deployment purposes)
 
@@ -237,6 +237,6 @@ The cluster **never pulls from GitHub**. GitHub holds source only; images come f
 | Provenance of the seed GeoJSON files? | ask the professor; check `OSMBicycleInfrastructure` |
 | Does the `bikeinfra` pipeline still refresh? | `kubectl exec deploy/bikeinfra -- pwd`, then inspect `out/` |
 | Were the bikeability/anonymization layers disabled deliberately? | ask the professor |
-| Will the departed developers transfer their repositories? | Discord (one) · email / professor escalation (other) |
+| Will the no longer working on project developers transfer their repositories? | Discord (one) · email / professor escalation (other) |
 | Who else can access namespace `ip-dashboard`? | ask ZIV — not visible from inside the namespace |
 | Exact expiry of deploy-token-45? | GitLab → `ip-deployment` → Settings → Repository → Deploy tokens |

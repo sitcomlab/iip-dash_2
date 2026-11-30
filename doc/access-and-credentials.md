@@ -1,222 +1,120 @@
 # IP Dashboard — Access & Credentials
 
-> 🔒 **Contains no secret values and must never contain any.**
-> Records *what exists, who owns it, when it expires, how to replace it.*
-> Actual values live in the credential store named in §2.
+> 🔒 This document contains no secret values and must never contain any.
+> It describes which credentials and access rights exist, who holds them, when they expire, and how they are managed.
 
-**Last verified:** ‹date you commit this›
-**Maintainer:** Alex (contract ends ‹date›) — see §9 before that date.
+**Last verified:** 2026-11-30
 
-## 1. Why this document exists
+## 1. Overview
 
-This project's most likely cause of death is not a bug. It is a credential expiring, or belonging to someone who has left, with nobody knowing it existed.
+The IP Dashboard depends on three separate systems, each with its own access model:
 
-This has already happened:
-
-- **Feb 2026 — the outage that created this maintenance effort.** The GitLab project access token expired after the original developers left. The cluster could no longer pull images; new pods went `ImagePullBackOff`. Nobody had rotated it because nobody knew it existed. *(A simultaneous restart of all deployments exhausted the namespace quota at the same time — see `architecture.md` §8. Both contributed.)*
-- **Two dead secrets remain in the cluster** holding credentials for departed staff.
-- **Both backend repositories are owned by personal accounts** of those same departed developers (§5).
-
-Every entry below records an **owner** and an **expiry**. `‹UNKNOWN›` in either column is a latent outage.
-
-## 2. Where the real values live
-
-‹**DECISION NEEDED — Alex + professor**›
-
-Requirements:
-- **Not** the faculty cloud register holding the rest of the documentation — that has faculty-wide read access.
-- Reachable by at least two people, one with a permanent contract.
-- Suggested: institutional password manager, or a restricted entry owned by the professor.
-
-| | |
-|---|---|
-| Store | ‹TBD› |
-| Who has access | ‹TBD› |
-| Who to ask | ‹TBD — probably the professor› |
-
-Until filled in, the credentials effectively live in one person's laptop and memory.
-
-## 3. The three places you log in
-
-Unrelated systems with confusingly similar names.
-
-| Host | What it is | Used for |
+| System | Host | Purpose |
 |---|---|---|
-| `github.com/sitcomlab/iip-dash_2` | frontend source | `git push` |
-| `gitlab.git.nrw` | GitLab **web UI** | managing tokens, the `ip-deployment` project |
-| `registry.git.nrw` | GitLab **container registry** | `docker login` / `docker push` |
+| GitHub | `github.com` | source code |
+| GitLab (git.nrw) | `gitlab.git.nrw` (web UI), `registry.git.nrw` (container registry) | container images, deploy tokens |
+| Kubernetes | cluster `wwukube-prod-ms1`, namespace `ip-dashboard` | runs the service |
 
-The last two are one GitLab system on two hostnames. The old ZIV GitLab (`zivgitlab.uni-muenster.de` / `zivgitlab.wwu.io`) had the same split and is **superseded — ignore entirely**.
+`gitlab.git.nrw` and `registry.git.nrw` are the same GitLab instance under two hostnames: one for the web interface, one for `docker login` / `docker push`.
 
-> ⚠️ **The cluster never talks to GitHub.** It pulls images from `registry.git.nrw`. There is no GitHub credential in the deploy path. If you are hunting for "the token Kubernetes uses" in GitHub settings, you are on the wrong site.
+The earlier ZIV GitLab (`zivgitlab.uni-muenster.de`, registry `zivgitlab.wwu.io`) is no longer in use.
 
-## 4. Credential inventory
+**The cluster does not communicate with GitHub.** It pulls images exclusively from `registry.git.nrw`. No GitHub credential is part of the deployment path.
 
-| # | Credential | Type | Owner | Expiry | Status |
+## 2. Credential inventory
+
+| # | Credential | Type | Held by | Expiry | In use |
 |---|---|---|---|---|---|
-| A | GitHub PAT (`ghp_…`, classic) | personal | Alex | ‹UNKNOWN› | ⚠️ personal |
-| B | GitLab personal access token | personal | Alex | ‹UNKNOWN› | ⚠️ replace with deploy token |
-| C1 | `gitlab-registry-secret` ← deploy-token-45 | **project** | project | 🔴 **‹DATE› (~2 months)** | 🔴 **caused Feb 2026 outage** |
-| C2 | `ip-regcred-new` | personal | Alex | ‹UNKNOWN› | ⚠️ redundant, malformed |
-| C3 | `gitlab-regcred` | personal | s.rajasirpi *(departed)* | — | ❌ delete |
-| C4 | `regcred` | personal | f_nieb02 *(departed)* | — | ❌ delete |
-| D | TLS `ipdash-certificate` | cert-manager | automated | 2027-02-08, auto-renews | ✅ none needed |
-| E | Cluster namespace access | SSO | per person | n/a | ⚠️ only Alex verified |
-| F | Build machine (ThinkPad P14s Gen 2a) | hardware | faculty | n/a | ⚠️ hand over, don't wipe |
-| G | GitHub deploy keys | — | — | n/a | none exist — see §5 |
+| A | GitHub personal access token | personal | each maintainer individually | per token | for `git push` from the command line |
+| B | GitLab project access token (`ip-deployment`) | project | project | ‹date shown in GitLab› | image push |
+| C1 | k8s secret `gitlab-registry-secret` (deploy token 45, `ip-access-token`) | project deploy token | project | never | ✅ image pulls for all deployments |
+| C2 | k8s secret `ip-regcred-new` | personal (`alex.rump`) | Alex | — | referenced, likely ineffective (§4) |
+| C3 | k8s secret `gitlab-regcred` | personal (`s.rajasirpi`) | no longer working on project | expired | not referenced |
+| C4 | k8s secret `regcred` | personal (`f_nieb02`) | no longer working on project | — | not referenced; points at retired ZIV registry |
+| D | TLS certificate `ipdash-certificate` | cert-manager | automated | 2027-02-08, auto-renews | ✅ |
 
-### A — GitHub Personal Access Token
+There is currently no designated shared credential store for the project. Personal tokens are held by the individuals who created them.
 
-- **Used for:** `git push` to `github.com/sitcomlab/iip-dash_2`
-- **Username:** `Alaiya`; token is pasted as the *password* at the CLI prompt
-- **Scope:** `repo` · prefix `ghp_` = classic token
-- **Failure symptom:** `git push` rejected with an auth error
-- **Find expiry / renew:** `github.com/settings/tokens` → **Tokens (classic)**
+## 3. GitHub
 
-> ⚠️ **Website login ≠ CLI login.** You sign in to github.com with Google. That does *not* authenticate `git push`.
-> 💡 The password prompt displays **nothing** when you paste. No dots. That is normal.
+### 3.1 Repositories
 
-Optional: `git config --global credential.helper store` caches it unencrypted in `~/.git-credentials`.
+| Repository | Owner account | Content |
+|---|---|---|
+| `sitcomlab/iip-dash_2` | `sitcomlab` organisation | frontend (Next.js) |
+| `niebl/OSMBicycleInfrastructure` | personal account of Caro N. (no longer working on project) | `bikeinfra` backend |
+| `Rajasirpi/IP-OSeM-Backend` | personal account of Rajasirpi (no longer working on project) | `bi-backend` (Django) |
 
-Least critical of the three — the code is mirrored and recoverable even if nobody can push.
+The two backend repositories are not part of the `sitcomlab` organisation. Access to them depends on the personal accounts that own them. Local clones of both exist on the build machine at `~/IP_Backend` and `~/OSMInfrastructure`. It has not been verified that these repositories match the code running in the backend containers.
 
-### B — GitLab personal access token (image push)
+Some backend commits made by Alex were pushed under a former developer's account. Commit authorship in these repositories does not reliably reflect who made a change.
 
-- **Used for:** `docker login registry.git.nrw`, then `docker push`
-- **Scopes:** `read_registry` + `write_registry`
-- **Failure symptom:** `docker push` → `HTTP Basic: Access denied`
-- **Find expiry / renew:** `gitlab.git.nrw` → avatar → Edit profile → **Access Tokens**
+### 3.2 The `sitcomlab` organisation
 
-🎯 **Improvement:** GitLab deploy tokens support `write_registry`. Replacing this with a project deploy token removes the last personal credential from the deploy path. See §6.
+Owners: **Sven H.**
+The faculty's institutional fallback account (see §5.2) is a university SSO account and has no equivalent on GitHub.
 
-### C — Kubernetes image pull secrets
+### 3.3 Collaborators on `iip-dash_2`
 
-These let the **cluster** pull images. You never type them.
+Managed at `github.com/sitcomlab/iip-dash_2` → Settings → Collaborators and teams. Current collaborators include Alex and Luca. Invitations can be sent by e-mail address if the GitHub username is unknown.
 
-**Failure symptom:** new pods stuck in `ImagePullBackOff`. Existing pods keep serving, so the site stays up until a pod is next rescheduled — which happens on its own every few weeks. **The outage therefore arrives days or weeks after the actual expiry, disconnected from any action anyone took.** This is what makes expired pull secrets so hard to diagnose, and it is exactly what happened in Feb 2026.
+### 3.4 Personal access tokens (A)
 
-**C1 — `gitlab-registry-secret`** · `registry.git.nrw` · user `gitlab+deploy-token-45`
-✅ Correct pattern: belongs to the project, survives staff turnover. Referenced by `frontend`, `bi-backend`, `bikeinfra`.
-🔴 **Expires in ~2 months.** This is the credential whose previous expiry caused the Feb 2026 outage. Extend it, ideally to non-expiring, before it repeats.
-Manage at: `gitlab.git.nrw` → `uni-ms/sitcom/intelligent-pendeln/ip-deployment` → Settings → **Repository** → Deploy tokens (expand).
+Used to authenticate `git push` on the command line. Classic tokens carry the prefix `ghp_` and need the scope `repo`. Each maintainer uses their own. Tokens are managed at `github.com/settings/tokens`.
 
-**C2 — `ip-regcred-new`** · `http://registry.git.nrw/` · user `alex.rump`
-⚠️ Personal, created during the Feb/Mar 2026 recovery. The server key is malformed (includes scheme and trailing slash), so it may match nothing and do nothing. Also referenced by all three deployments. Remove once C1 is verified (§6).
+- Signing in to the GitHub website (e.g. via Google) does not authenticate `git push`. The command line requires the token, entered in place of the password.
+- The password prompt displays nothing while the token is pasted.
+- `git config --global credential.helper store` caches the token unencrypted in `~/.git-credentials`.
 
-**C3 — `gitlab-regcred`** · departed staff · **C4 — `regcred`** · departed staff, dead ZIV registry
-Neither is referenced. **Delete both.**
+Failure symptom: `git push` is rejected with an authentication error.
 
-#### Rotating a pull secret
+### 3.5 Deploy keys and submodules
 
-```bash
-kubectl create secret docker-registry gitlab-registry-secret \
-  --docker-server=registry.git.nrw \
-  --docker-username='<deploy-token-username>' \
-  --docker-password='<deploy-token>' \
-  --dry-run=client -o yaml | kubectl apply -f -
-```
+No deploy keys are configured on `iip-dash_2`. Deploy keys do not expire.
 
-`--dry-run=client | kubectl apply` updates in place, so there is no window where the secret is missing.
-
-Takes effect on **next pod creation**; existing pods are unaffected. Verify with the throwaway-pod test in §6. If pods are already failing:
-
-```bash
-kubectl delete pod <pod-name>     # one at a time — see §8
-```
-
-### D — TLS certificate
-
-Fully automated: `Certificate/ip-dashboard` → `ClusterIssuer wwuit-acme` → secret `ipdash-certificate`. Valid to **2027-02-08**; five renewals so far. **No action required.**
-
-Only failure mode: if the `Certificate` resource were deleted (e.g. a namespace rebuild), renewal silently stops. It is captured in `cluster-snapshot.yaml` and in `kubernetes/certificate.yaml` on branch `origin/deployment`.
-
-```bash
-kubectl get certificate
-kubectl get secret ipdash-certificate -o jsonpath='{.data.tls\.crt}' \
-  | base64 -d | openssl x509 -noout -subject -dates
-```
-
-### E — Cluster access
-
-Granted per university SSO account, per namespace. **Required after every reboot** — the session does not survive one.
-
-```bash
-wwukube login
-kubectl config use-context wwukube-prod-ms1
-kubectl config set-context --current --namespace=ip-dashboard
-```
-
-> **Misleading error.** An expired session reports:
-> `oauth2: cannot fetch token: 401 … invalid_client … MUST use 'client_secret_basic'`
-> This looks like a broken OIDC config. It means **"log in again."**
-
-🔴 **Only Alex is confirmed to have access.** If that account is deactivated with nobody else authorised, nobody can deploy, restart, inspect or roll back, and recovery requires a ZIV request that no one inside the project can make.
-
-| | |
-|---|---|
-| Authorised today | Alex ‹anyone else? UNKNOWN — ask ZIV› |
-| Requested | **Luca** — request sent ‹date›, **not yet verified** |
-| Who grants it | ZIV / cluster admins |
-
-**A grant is worth nothing until the person has run `kubectl get pods` on their own machine.** Verify before relying on it.
-
-### F — Build machine
-
-Production images are built on the faculty-assigned **ThinkPad P14s Gen 2a**, working copy `~/iip-dash_2`. Institutional policy, not personal preference.
-
-Treat as infrastructure: **hand over, do not wipe**, or document how to rebuild an equivalent environment (Docker, `kubectl` 1.24, `wwukube`, Node 20).
-
-### G — GitHub deploy keys
-
-**None exist, and none ever did.** Deploy keys do not expire, so their absence is not a lapse. Submodule clones fail for a different reason — see §5.
-
-## 5. 🔴 Repository ownership
-
-| Repository | Owner | Contains | Risk |
-|---|---|---|---|
-| `sitcomlab/iip-dash_2` | **`sitcomlab` org** ✅ | frontend | institutionally owned |
-| `niebl/OSMBicycleInfrastructure` | personal, **departed** | `bikeinfra` backend | 🔴 |
-| `Rajasirpi/IP-OSeM-Backend` | personal, **departed** | `bi-backend` / Django | 🔴 |
-
-Both backend repositories belong to the personal GitHub accounts of the two original developers, both of whom have left. The same two names appear as the owners of the dead pull secrets C3 and C4.
-
-**Why this is worse than an expiring token.** The backends run `:latest` and therefore **cannot be rolled back** (`architecture.md` §3). Source is the only recovery path — and it sits on accounts the faculty does not control and cannot administer. If those accounts are deleted or the repos made private to the faculty, the backend source is gone permanently.
-
-**Fix, in order of preference:**
-
-1. **Transfer both repos into the `sitcomlab` org.** The current owner does this in Settings → General → Transfer ownership. Two minutes, preserves history and issues. One owner is reachable via Discord; the other has moved away and may need escalation through the professor and GitHub org admins.
-2. **Fallback:** mirror clones held by the faculty — a snapshot, not ownership, and it does not survive the current maintainer either.
-   ```bash
-   git clone --mirror https://github.com/niebl/OSMBicycleInfrastructure.git
-   git clone --mirror https://github.com/Rajasirpi/IP-OSeM-Backend.git
-   ```
-
-Local working clones currently exist at `~/IP_Backend` and `~/OSMInfrastructure`.
-
-### Why submodule clones fail
-
-`.gitmodules` points at these private repos over **SSH**:
+`.gitmodules` references both backend repositories via SSH:
 
 ```
 url = git@github.com:niebl/OSMBicycleInfrastructure.git
 url = git@github.com:Rajasirpi/IP-OSeM-Backend.git
 ```
 
-No deploy key grants that access, so SSH fails. **Cloning over HTTPS with an account that has read access works** — that is how the local clones were made.
+Without SSH access to these private repositories, submodule cloning fails. Cloning them directly over HTTPS with an account that has read access works.
 
-Fix after the transfer in §5 (so the URLs are only changed once): rewrite `.gitmodules` to the new HTTPS URLs and run `git submodule sync`.
+## 4. Kubernetes image pull secrets
 
-### Attribution caveat
+Pull secrets allow the cluster to download images from `registry.git.nrw`. Deployments `frontend`, `bi-backend` and `bikeinfra` reference both `gitlab-registry-secret` and `ip-regcred-new`. `nginx` uses the public `nginx` image from Docker Hub without a pull secret.
 
-Some backend commits made by the current maintainer were pushed under a former developer's account during an access problem. **`git log` is not a reliable guide to who knows what** in these repositories.
+**C1 `gitlab-registry-secret`** — GitLab deploy token 45 (`ip-access-token`, username `gitlab+deploy-token-45`), created 2026-02-27, scopes `read_repository` and `read_registry`, no expiry. Belongs to the GitLab project rather than a person. Managed at `gitlab.git.nrw` → `uni-ms/sitcom/intelligent-pendeln/ip-deployment` → Settings → Repository → Deploy tokens.
 
-## 6. Planned cleanup
+**C2 `ip-regcred-new`** — personal credential created during the February 2026 recovery. Its registry key is `http://registry.git.nrw/` (including scheme and trailing slash), which does not match the registry hostname and is therefore unlikely to be used.
 
-Steps 1–2 are read-only and safe.
+**C3 `gitlab-regcred`** — personal credential of a developer no longer working on the project. It was the pull credential before February 2026; its expiry caused the outage that month.
 
-**1. 🔴 Extend deploy-token-45.** `gitlab.git.nrw` → `ip-deployment` → Settings → Repository → Deploy tokens. Record the exact expiry in §4 and §7. If the instance permits a blank expiry, use it. **This is the highest-priority item in this document.**
+**C4 `regcred`** — personal credential for the retired ZIV registry.
 
-**2. Verify C1 alone can pull.**
+### 4.1 How pull-secret failures appear
+
+When a pull secret stops working, running pods are unaffected. Only newly created pods fail, with status `ImagePullBackOff`. Pods are rescheduled by the platform every few weeks without any action from the project, so a failure typically surfaces days or weeks after the underlying cause.
+
+### 4.2 Replacing a pull secret
+
+GitLab deploy tokens cannot be extended. Replacement means creating a new deploy token in GitLab and updating the secret in place:
+
+```bash
+read -p "Deploy token username: " DT_USER
+read -s -p "Deploy token: " DT_PASS; echo
+
+kubectl create secret docker-registry gitlab-registry-secret \
+  --docker-server=registry.git.nrw \
+  --docker-username="$DT_USER" \
+  --docker-password="$DT_PASS" \
+  --dry-run=client -o yaml | kubectl apply -f -
+
+unset DT_PASS
+```
+
+The update takes effect on the next pod creation. Whether a secret works can be tested with a throwaway pod:
 
 ```bash
 kubectl run pullcheck --restart=Never \
@@ -225,62 +123,64 @@ kubectl run pullcheck --restart=Never \
     "containers":[{"name":"pullcheck","image":"registry.git.nrw/uni-ms/sitcom/intelligent-pendeln/ip-deployment/ip-dash-2:corner-weights-4",
     "command":["sleep","30"],"resources":{"limits":{"cpu":"100m","memory":"128Mi","ephemeral-storage":"1Gi"},
     "requests":{"cpu":"10m","memory":"64Mi","ephemeral-storage":"1Gi"}}}]}}'
-kubectl get pod pullcheck -w      # Running = deploy token works
+kubectl get pod pullcheck -w      # Running = secret works
 kubectl delete pod pullcheck
 ```
 
-**3. Create a deploy token with `write_registry`** and use it for `docker login` instead of personal token B.
+Pods already in `ImagePullBackOff` retry when deleted with `kubectl delete pod <name>`. Deployments should be handled one at a time (see `architecture.md` §8).
 
-**4. Remove `ip-regcred-new` from all three deployments**, leaving only `gitlab-registry-secret`, then delete C2.
+## 5. GitLab (git.nrw)
 
-**5. Delete C3 and C4** regardless — dangling credentials for departed staff.
+### 5.1 Project
 
-## 7. Expiry calendar
+`gitlab.git.nrw` → `uni-ms / sitcom / intelligent-pendeln / ip-deployment`. Its container registry path is `registry.git.nrw/uni-ms/sitcom/intelligent-pendeln/ip-deployment/`.
 
-Set a reminder **one week before each**, directed at someone who will still be here.
+### 5.2 Members
 
-| Credential | Expires | Reminder set | Who is reminded |
-|---|---|---|---|
-| 🔴 C1 — deploy-token-45 | ‹DATE — ~2 months› | ☐ | ‹professor?› |
-| A — GitHub PAT | ‹UNKNOWN› | ☐ | |
-| B — GitLab PAT | ‹UNKNOWN› | ☐ | |
-| D — TLS | 2027-02-08 | n/a | automated |
-
-## 8. Restart safety
-
-Credential rotation often means restarting pods.
-
-1. **One deployment at a time.** The Feb 2026 outage followed a simultaneous restart of every deployment (identical `restartedAt` timestamps) while `frontend` ran `replicas: 2`. The namespace quota could not absorb it and `FailedCreate: exceeded quota` blocked everything.
-2. **`bi-backend` is the tight one.** A single rolling restart fits today with ~640Mi memory to spare. Check first:
-   ```bash
-   kubectl describe resourcequota ip-dashboard
-   ```
-   For zero surge, `kubectl delete pod <bi-backend-pod>` replaces in place.
-
-## 9. 🔴 Offboarding checklist
-
-Run **before** the current maintainer's account is deactivated. Each item is irreversible afterwards.
-
-- [ ] Luca authorised on namespace `ip-dashboard` **and verified** by running `kubectl get pods` himself
-- [ ] Deploy-token-45 extended or made non-expiring; date recorded
-- [ ] Personal token B replaced by a project deploy token
-- [ ] `ip-regcred-new` removed from all deployments and deleted
-- [ ] `gitlab-regcred` and `regcred` deleted
-- [ ] **`OSMBicycleInfrastructure` transferred into the `sitcomlab` org**
-- [ ] **`IP-OSeM-Backend` transferred into the `sitcomlab` org**
-- [ ] `.gitmodules` updated to working HTTPS URLs after transfer
-- [ ] All credential values present in the shared store (§2), reachable by someone with a permanent contract
-- [ ] Expiry reminders point at a person who will still be here
-- [ ] Build machine handover arranged
-- [ ] Professor knows this document exists and where the credential store is
-- [ ] Second user with push rights on `sitcomlab/iip-dash_2`
-
-## 10. Open questions
-
-| Question | How to answer |
+| Member | Role |
 |---|---|
-| Exact expiry of C1? | GitLab → `ip-deployment` → Settings → Repository → Deploy tokens |
-| Expiry of tokens A and B? | `github.com/settings/tokens` · GitLab → Edit profile → Access Tokens |
-| Who else can access namespace `ip-dashboard`? | ask ZIV — not visible from inside |
-| Will the departed developers transfer their repos? | Discord (one) · email / professor escalation (other) |
-| Where will the credential store live? | **decision: Alex + professor** |
+| Alex | Maintainer |
+| Luca | Maintainer |
+| Geoinformatics fallback account | admin |
+
+The fallback account is an institutional account for the geoinformatics area. It guarantees admin access to the project independently of individual staff.
+
+### 5.3 Image push (B)
+
+Pushing images uses `docker login registry.git.nrw` with a token holding `read_registry` and `write_registry`. Project access tokens are managed under Settings → Access tokens; personal ones under avatar → Edit profile → Access Tokens.
+
+If the push token expires, the running service is unaffected. Only new image pushes fail, with `HTTP Basic: Access denied`.
+
+## 6. Kubernetes cluster access
+
+Access is granted per university SSO account and per namespace by ZIV Kubernetes support. Verified access to namespace `ip-dashboard`: **Alex, Luca**. Other authorised accounts cannot be listed from inside the namespace.
+
+Login is required after every reboot:
+
+```bash
+wwukube login
+kubectl config use-context wwukube-prod-ms1
+kubectl config set-context --current --namespace=ip-dashboard
+```
+
+An expired session produces:
+`oauth2: cannot fetch token: 401 … invalid_client … MUST use 'client_secret_basic'`.
+This indicates an expired login, not a configuration problem.
+
+## 7. TLS certificate (D)
+
+Managed by cert-manager: `Certificate/ip-dashboard` → `ClusterIssuer wwuit-acme` → secret `ipdash-certificate`. Current certificate valid until 2027-02-08; renewed automatically (five renewals so far). The `Certificate` resource is part of `cluster-snapshot.yaml` and of `kubernetes/certificate.yaml` on branch `origin/deployment`.
+
+```bash
+kubectl get certificate
+kubectl get secret ipdash-certificate -o jsonpath='{.data.tls\.crt}' \
+  | base64 -d | openssl x509 -noout -subject -dates
+```
+
+## 8. Build machine
+
+Production images are built on the faculty-assigned ThinkPad P14s Gen 2a, working copy `~/iip-dash_2`. Required tooling: Docker, `kubectl` (1.24), `wwukube`, Node 20 for local development. Personal credentials of whoever last used the machine may be cached in `~/.git-credentials` and `~/.docker/config.json`.
+
+## 9. History
+
+**February 2026.** The cluster pulled images with `gitlab-regcred`, a personal credential of a developer no longer on the project. It expired. At the same time, all deployments were restarted simultaneously, exceeding the namespace quota (see `architecture.md` §8). On 2026-02-27, deploy token 45 (non-expiring) was created and stored as `gitlab-registry-secret`.
